@@ -33,7 +33,9 @@ COPY --from=prerelease /usr/src/app/index.ts .
 COPY --from=prerelease /usr/src/app/package.json .
 COPY --from=prerelease /usr/src/app/utils/ ./utils
 COPY --from=prerelease /usr/src/app/services/ ./services
-RUN mkdir -p /usr/src/app/cache
+
+# create cache directory and set correct ownership
+RUN mkdir -p /usr/src/app/cache && chown -R bun:bun /usr/src/app/cache
 
 # run the app
 USER bun

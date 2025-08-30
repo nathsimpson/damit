@@ -3,6 +3,7 @@ import toMs from "to-ms";
 
 import { sayWelcome } from "./utils";
 import { fetchPhotoOfTheDay } from "./services/nasa";
+import { fetchTimestamp } from "./services/time";
 import * as fileSystem from "./utils/cache/fileSystem";
 import { startCaching } from "./utils/cache";
 
@@ -11,6 +12,11 @@ const services = [
     name: "nasa",
     func: fetchPhotoOfTheDay,
     interval: toMs.hours(24),
+  },
+  {
+    name: "time",
+    func: fetchTimestamp,
+    interval: toMs.minutes(1),
   },
 ];
 
