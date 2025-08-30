@@ -4,12 +4,22 @@ This project was created using `bun init` in bun v1.2.20. [Bun](https://bun.com)
 
 To install dependencies:
 
-```bash
+```sh
 bun install
 ```
 
 To run:
 
-```bash
+```sh
 bun run start
+```
+
+To build a docker image:
+
+```sh
+docker build --pull -t isobel .
+```
+
+```sh
+docker run -d -p 3000:3000 isobel
 ```
