@@ -4,6 +4,7 @@ import toMs from "to-ms";
 import { sayWelcome } from "./utils";
 import { fetchPhotoOfTheDay } from "./services/nasa";
 import { fetchTimestamp } from "./services/time";
+import { fetchFireDanger } from "./services/fire-danger";
 import * as fileSystem from "./utils/cache/fileSystem";
 import { startCaching } from "./utils/cache";
 
@@ -17,6 +18,11 @@ const services = [
     name: "time",
     func: fetchTimestamp,
     interval: toMs.minutes(1),
+  },
+  {
+    name: "fire-danger",
+    func: fetchFireDanger,
+    interval: toMs.hours(3),
   },
 ];
 
@@ -37,8 +43,6 @@ const server = Bun.serve({
 
     "/get/:service": async (req) => {
       const { service } = req.params;
-
-      // return res.json(await cache.read(service));
 
       const data = await cache.read(service).catch((err) => {
         return new Response(`Error: ${err.message}`, { status: 500 });
