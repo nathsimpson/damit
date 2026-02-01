@@ -17,9 +17,9 @@ bun run start
 To build a docker image:
 
 ```sh
-docker build --pull -t isobel .
+docker build --pull -t nathsimpson/isobel .
 ```
 
 ```sh
-docker run -d -p 3000:3000 isobel
+docker run -d -p 3000:3000 --rm nathsimpson/isobel
 ```
