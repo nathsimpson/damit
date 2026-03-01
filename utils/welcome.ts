@@ -1,7 +1,7 @@
 import CFonts from "cfonts";
 
 export const sayWelcome = (port?: number) => {
-  CFonts.say("ISOBEL", {
+  CFonts.say("DamIt!", {
     font: "tiny",
     align: "left",
     colors: ["cyan", "red"],

@@ -1,4 +1,6 @@
-# isobel-v2
+# DamIt!
+
+“The internal API reservoir.”
 
 This project was created using `bun init` in bun v1.2.20. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
 
@@ -17,18 +19,18 @@ bun run start
 To build a docker image:
 
 ```sh
-docker build --pull -t nathsimpson/isobel .
+docker build --pull -t nathsimpson/damit .
 
 docker buildx build \
   --platform linux/amd64 \
-  -t nathsimpson/isobel:latest \
+  -t nathsimpson/damit:latest \
   .
 ```
 
 ```sh
-docker run -d -p 3000:3000 --rm nathsimpson/isobel
+docker run -d -p 3000:3000 --rm nathsimpson/damit
 ```
 
 ```sh
-docker push nathsimpson/isobel
+docker push nathsimpson/damit
 ```

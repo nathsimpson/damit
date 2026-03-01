@@ -15,7 +15,7 @@ services:
       - REDIS_PORT=${REDIS_PORT}
       - REDIS_PASSWORD=${REDIS_PASSWORD}
     networks:
-      - isobelnet
+      - damnnet
 
   db:
     image: redis:7.2.4
@@ -25,8 +25,8 @@ services:
     environment:
       - REDIS_PASSWORD=${REDIS_PASSWORD}
     networks:
-      - isobelnet
+      - damnnet
 
 networks:
-  isobelnet:
+  damnnet:
     driver: bridge

@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "workspaces": {
     "": {
-      "name": "isobel-v2",
+      "name": "@nathsimpson/damit",
       "dependencies": {
         "cfonts": "^3.3.0",
         "figlet": "^1.8.2",

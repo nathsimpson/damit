@@ -1,5 +1,5 @@
 {
-  "name": "isobel-v2",
+  "name": "@nathsimpson/damit",
   "module": "index.ts",
   "type": "module",
   "private": true,
