@@ -1,12 +1,11 @@
+import { RedisClient } from "bun";
 import figlet from "figlet";
 import toMs from "to-ms";
 
-import { sayWelcome } from "./utils";
+import { sayWelcome } from "./utils/welcome";
 import { fetchPhotoOfTheDay } from "./services/nasa";
 import { fetchTimestamp } from "./services/time";
 import { fetchFireDanger } from "./services/fire-danger";
-import * as fileSystem from "./utils/cache/fileSystem";
-import { startCaching } from "./utils/cache";
 
 const services = [
   {
@@ -26,8 +25,9 @@ const services = [
   },
 ];
 
-// const cache = process.env.NODE_ENV === "production" ? S3 : fileSystem;
-const cache = fileSystem;
+const redisUrl = `redis://:${process.env.REDIS_PASSWORD}@${process.env.REDIS_HOST}:${process.env.REDIS_PORT}`;
+
+const redis = new RedisClient(redisUrl);
 
 // https://bun.com/docs/api/http
 const server = Bun.serve({
@@ -44,11 +44,28 @@ const server = Bun.serve({
     "/get/:service": async (req) => {
       const { service } = req.params;
 
-      const data = await cache.read(service).catch((err) => {
-        return new Response(`Error: ${err.message}`, { status: 500 });
-      });
+      try {
+        const data = await redis.get(service);
 
-      return Response.json(data);
+        if (!data) {
+          return Response.json(
+            { error: "Service data not found" },
+            { status: 404 },
+          );
+        }
+
+        const parsed = JSON.parse(data);
+
+        return Response.json(parsed);
+      } catch (err) {
+        console.error(`❌ Error retrieving ${service}:`, err);
+        return new Response(
+          `Error: ${err instanceof Error ? err.message : String(err)}`,
+          {
+            status: 500,
+          },
+        );
+      }
     },
   },
   fetch() {
@@ -58,4 +75,19 @@ const server = Bun.serve({
 });
 
 sayWelcome(server.port);
-startCaching(services, cache);
+
+services.forEach((service) => {
+  const { name, func, interval } = service;
+
+  const cacheEndpoint = async () => {
+    await func()
+      .then((data) => {
+        return redis.set(name, JSON.stringify(data));
+      })
+      .then(() => console.log(`✅ saved ${name} to redis`))
+      .catch((err) => console.log(`❌ ERROR caching ${name} -`, err.message));
+  };
+
+  cacheEndpoint();
+  setInterval(cacheEndpoint, interval);
+});

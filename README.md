@@ -18,8 +18,17 @@ To build a docker image:
 
 ```sh
 docker build --pull -t nathsimpson/isobel .
+
+docker buildx build \
+  --platform linux/amd64 \
+  -t nathsimpson/isobel:latest \
+  .
 ```
 
 ```sh
 docker run -d -p 3000:3000 --rm nathsimpson/isobel
+```
+
+```sh
+docker push nathsimpson/isobel
 ```
