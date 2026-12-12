@@ -10,7 +10,7 @@ To install dependencies:
 bun install
 ```
 
-To run:
+To run the development server, you will need to run Redis separately.
 
 ```sh
 bun run start
@@ -28,7 +28,7 @@ docker buildx build \
 ```
 
 ```sh
-docker run -d -p 3000:3000 --rm nathsimpson/damit
+docker compose up
 ```
 
 ```sh
